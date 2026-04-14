@@ -736,7 +736,7 @@ with st.expander("📅 Vista completa"):
                     for item in data[section]:
                         st.caption(f"• {item}")
 
-with st.expander("🛒 Lista spesa"):
+with st.expander("🛒 Lista spesa indicativa"):
     shopping = []
     for week_data in PLAN.values():
         for day in week_data.values():
@@ -744,6 +744,24 @@ with st.expander("🛒 Lista spesa"):
                 shopping.extend(day[meal])
             for recipe_ings in day["Ricette"].values():
                 shopping.extend(recipe_ings)
+
+    seen = set()
+    cleaned = []
+    for item in shopping:
+        label = item.strip().lower()
+        if label not in seen:
+            seen.add(label)
+            cleaned.append(item)
+
+    st.write("Lista indicativa ricavata da tutto il piano inserito finora.")
+    for item in cleaned:
+        st.write(f"- {item}")
+
+with st.expander("📄 Ingredienti necessari dalle ultime foto"):
+    for title, items in INGREDIENTS.items():
+        st.markdown(f"### {title}")
+        for item in items:
+            st.write(f"- {item}")
 
     seen = set()
     cleaned = []
