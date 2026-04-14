@@ -3,6 +3,23 @@ from datetime import date
 
 st.set_page_config(page_title="La tua dieta", page_icon="🥗", layout="wide")
 
+# ---------------- EXTRA FEATURES ----------------
+if "palestra" not in st.session_state:
+    st.session_state.palestra = {}
+
+# ---------------- PALESTRA FLAG ----------------
+st.divider()
+st.subheader("🏋️ Attività")
+
+palestra_today = st.toggle("Allenamento oggi", key="palestra_toggle")
+
+if palestra_today:
+    st.success("🔥 Ottimo! Hai fatto palestra")
+else:
+    st.info("Riposo o attività leggera")
+
+st.divider()
+
 BREAKFAST = [
     "Caffè / tè 200 ml (oppure 50 ml caffè d'orzo)",
     "Yogurt",
@@ -719,7 +736,7 @@ with st.expander("📅 Vista completa"):
                     for item in data[section]:
                         st.caption(f"• {item}")
 
-with st.expander("🛒 Lista spesa indicativa"):
+with st.expander("🛒 Lista spesa"):
     shopping = []
     for week_data in PLAN.values():
         for day in week_data.values():
@@ -736,24 +753,8 @@ with st.expander("🛒 Lista spesa indicativa"):
             seen.add(label)
             cleaned.append(item)
 
-    st.write("Lista indicativa ricavata da tutto il piano inserito finora.")
-    for item in cleaned:
-        st.write(f"- {item}")
+    
 
-with st.expander("📄 Ingredienti necessari dalle ultime foto"):
-    for title, items in INGREDIENTS.items():
-        st.markdown(f"### {title}")
-        for item in items:
-            st.write(f"- {item}")
 
-with st.expander("📝 Note"):
-    st.info(
-        "Ho aggiunto anche gli ultimi fogli. Alcune equivalenze laterali e un paio di pagine mosse erano poco leggibili, quindi dove serviva ho mantenuto il piatto principale oppure una versione semplificata della ricetta e ho segnato le note manuali separate."
-    )
-    st.text_area(
-        "Le tue note personali",
-        placeholder="Qui puoi segnarti fame, sostituzioni, orari, spesa...",
-        height=120,
-    )
 
 st.caption(f"Aggiornato il {date.today().strftime('%d/%m/%Y')}")
