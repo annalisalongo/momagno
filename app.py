@@ -173,8 +173,32 @@ st.info(
     "Dove la grafia non era chiarissima ho preferito una formulazione prudente."
 )
 
-tab1, tab2, tab3, tab4, tab5 = st.tabs(
-    ["Oggi", "Schema completo", "Planner", "Stagionalità", "Note"]
+
+
+MENU_SETTIMANE = {
+    "Settimana 1": [
+        ("Lunedì", "Yogurt + avena + kiwi + mandorle", "Riso integrale + pollo + zucchine", "Frutto + mandorle", "Orata + insalata + wasa"),
+        ("Martedì", "Pane + bresaola + verdure", "Farro + tonno + pomodori", "Parmigiano", "Uova + zucchine + wasa"),
+        ("Mercoledì", "Yogurt + avena + prugne", "Tacchino + insalata + wasa", "Frutto + noci", "Merluzzo + finocchi + wasa"),
+        ("Giovedì", "Pane + fesa + cetrioli", "Quinoa + ceci + verdure", "Parmigiano", "Pollo + melanzane + wasa"),
+        ("Venerdì", "Yogurt + avena + kiwi", "Sgombro + insalata + wasa", "Frutto + mandorle", "Sogliola + peperoni + wasa"),
+        ("Sabato", "Pane + prosciutto + verdure", "Pasta integrale + gamberi", "Frutto + noci", "Carne + zucchine + wasa"),
+        ("Domenica", "Yogurt + avena", "Orzo + legumi + verdure", "Parmigiano", "Uova + spinaci + wasa"),
+    ],
+    "Settimana 2": [
+        ("Lunedì", "Pane + prosciutto + finocchi", "Riso venere + pollo + zucchine", "Frutto + mandorle", "Branzino + insalata + wasa"),
+        ("Martedì", "Yogurt + avena + kiwi", "Legumi + verdure + wasa", "Parmigiano", "Tacchino + carote + wasa"),
+        ("Mercoledì", "Pane + bresaola + verdure", "Quinoa + tonno + pomodori", "Frutto + noci", "Uova + zucchine + wasa"),
+        ("Giovedì", "Yogurt + avena + prugne", "Pasta integrale + verdure", "Parmigiano", "Pollo + insalata + wasa"),
+        ("Venerdì", "Pane + fesa + cetrioli", "Salmone + insalata + wasa", "Frutto + mandorle", "Merluzzo + broccoli + wasa"),
+        ("Sabato", "Yogurt + avena + kiwi", "Farro + ceci + rucola", "Frutto + noci", "Tacchino + melanzane + wasa"),
+        ("Domenica", "Pane + prosciutto + verdure", "Riso integrale + pollo + verdure", "Parmigiano", "Pesce + insalata + wasa"),
+    ],
+}
+
+
+tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs(
+    ["Oggi", "Schema completo", "Planner", "Stagionalità", "Note", "Menù 2 settimane"]
 )
 
 with tab1:
@@ -293,3 +317,16 @@ with tab5:
     st.checkbox("Ho mangiato lentamente")
     st.checkbox("Ho tenuto conto del pasto libero")
     st.text_area("Altre note", height=140)
+
+with tab6:
+    st.subheader("Menù 2 settimane")
+
+    settimana = st.selectbox("Scegli settimana", list(MENU_SETTIMANE.keys()))
+
+    for giorno, colazione, pranzo, merenda, cena in MENU_SETTIMANE[settimana]:
+        with st.container(border=True):
+            st.markdown(f"### {giorno}")
+            st.write(f"**Colazione:** {colazione}")
+            st.write(f"**Pranzo:** {pranzo}")
+            st.write(f"**Merenda:** {merenda}")
+            st.write(f"**Cena:** {cena}")
